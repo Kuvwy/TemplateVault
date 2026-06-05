@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TemplateVault — Developer Templates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        TemplateVault
+      </a>
+      <nav class="nav-links">
+        <a href="#">Browse</a>
+        <a href="#">Categories</a>
+        <a href="#">Submit</a>
+        <button id="addComponentBtn" class="nav-cta">+ New</button>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#">Browse</a>
+      <a href="#">Categories</a>
+      <a href="#">Submit</a>
+      <button id="addComponentBtnMobile" class="nav-cta-mobile">+ New Component</button>
+    </div>
+  </header>
+
+  <!-- ===== SEARCH / HERO ===== -->
+  <section class="search-zone">
+    <div class="hero-text">
+      <p class="hero-tag">Open-source ready</p>
+      <h1>Find the perfect<br /><span class="accent">template.</span></h1>
+      <p class="hero-sub">Production-grade HTML, CSS and JS templates.<br />Free to use. Built to ship.</p>
+    </div>
+    <div class="search-wrapper">
+      <span class="search-icon">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </span>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search templates e.g. dashboard, portfolio"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <span class="search-shortcut">LIVE</span>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="landing">Landing</button>
+      <button class="filter-btn" data-filter="dashboard">Dashboard</button>
+      <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+      <button class="filter-btn" data-filter="saas">SaaS</button>
+      <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+    </div>
+  </section>
+
+  <!-- ===== GRID ===== -->
+  <main class="grid-container">
+    <div class="results-meta">
+      <p id="resultsCount">Showing <strong>0</strong> templates</p>
+    </div>
+    <div class="template-grid" id="templateGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <p class="empty-icon">— 404 —</p>
+      <p class="empty-msg">No templates match <span id="emptyTerm"></span></p>
+      <p class="empty-sub">Try a different keyword or clear the search.</p>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>Built by <strong>kuvwy</strong> &nbsp;·&nbsp; <span id="footerYear"></span></p>
+  </footer>
+
+  <!-- ===== PREVIEW MODAL ===== -->
+  <div id="previewModal" class="modal" hidden>
+    <div class="modal-backdrop" id="previewBackdrop"></div>
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Component Preview</h3>
+        <button class="modal-close" id="previewClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="previewLoading" class="preview-status">Loading component...</div>
+        <div id="previewError" class="preview-status error" hidden></div>
+        <iframe id="previewIframe" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EDITOR MODAL ===== -->
+  <div id="editorModal" class="modal" hidden>
+    <div class="modal-backdrop" id="editorBackdrop"></div>
+    <div class="modal-container editor">
+      <div class="modal-header">
+        <h3 id="editorTitle">New Component</h3>
+        <button class="modal-close" id="editorClose">&times;</button>
+      </div>
+      <form id="editorForm" class="editor-form">
+        <div class="editor-layout">
+          <div class="editor-left">
+            <div class="editor-tabs">
+              <button type="button" class="tab-btn active" data-tab="meta">Info</button>
+              <button type="button" class="tab-btn" data-tab="html">HTML</button>
+              <button type="button" class="tab-btn" data-tab="css">CSS</button>
+              <button type="button" class="tab-btn" data-tab="js">JS</button>
+            </div>
+            
+            <div class="tab-content">
+              <!-- Metadata Tab -->
+              <div class="tab-panel active" data-panel="meta">
+                <div class="form-group">
+                  <label>Title <span class="required">*</span></label>
+                  <input type="text" id="editTitle" required placeholder="e.g., Neon Button">
+                </div>
+                <div class="form-group">
+                  <label>Description</label>
+                  <input type="text" id="editDescription" placeholder="Brief description of the component">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Category <span class="required">*</span></label>
+                    <input type="text" id="editCategory" required placeholder="e.g., landing, dashboard">
+                  </div>
+                  <div class="form-group">
+                    <label>Price ($)</label>
+                    <input type="number" id="editPrice" value="0" min="0" step="0.01">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" id="editTags" placeholder="react, animated, dark">
+                  </div>
+                  <div class="form-group">
+                    <label>Accent Color</label>
+                    <input type="color" id="editAccent" value="#0066ff">
+                  </div>
+                </div>
+              </div>
+
+              <!-- HTML Tab -->
+              <div class="tab-panel" data-panel="html">
+                <label>HTML Content</label>
+                <textarea id="editHtml" placeholder="<div class=&quot;my-component&quot;>Hello World</div>"></textarea>
+              </div>
+
+              <!-- CSS Tab -->
+              <div class="tab-panel" data-panel="css">
+                <label>CSS Content</label>
+                <textarea id="editCss" placeholder=".my-component { color: #0066ff; }"></textarea>
+              </div>
+
+              <!-- JS Tab -->
+              <div class="tab-panel" data-panel="js">
+                <label>JavaScript Content</label>
+                <textarea id="editJs" placeholder="console.log('Component loaded');"></textarea>
+              </div>
+            </div>
+
+            <div class="editor-footer">
+              <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+              <button type="submit" id="saveBtn" class="btn-primary">Save Component</button>
+            </div>
+          </div>
+
+          <!-- Live Preview Panel -->
+          <div class="editor-right" id="livePreviewPanel">
+            <div class="live-preview-header">
+              <span class="live-dot"></span>
+              Live Preview
+            </div>
+            <iframe id="livePreviewIframe" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle dark mode">🌙</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
